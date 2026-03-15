@@ -1,11 +1,13 @@
 import fs from 'node:fs/promises';
+import { state } from './main.js';
+import { resolvePath } from './utils/pathResolver.js';
 
 export const handleChangeDirectory = (path, rl) => {
   try {
-    process.chdir(path);
-    console.log(`Current working directory: ${process.cwd()}`);
-  } catch {
-    console.log('Operation failed');
+    state.currentDirectory = resolvePath(path);
+    console.log(`Current working directory: ${state.currentDirectory}`);
+  } catch (error) {
+    console.log('Operation failed', error.message);
     rl.prompt();
   }
 };
@@ -13,7 +15,9 @@ export const handleChangeDirectory = (path, rl) => {
 export const handleListDirectory = async () => {
   const folders = [];
   const files = [];
-  const entries = await fs.readdir(process.cwd(), { withFileTypes: true });
+  const entries = await fs.readdir(state.currentDirectory, {
+    withFileTypes: true,
+  });
   for (const entry of entries) {
     if (entry.isDirectory()) {
       folders.push(entry);
