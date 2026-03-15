@@ -7,8 +7,7 @@ export const state = {
 
 const main = () => {
   console.log('Welcome to Data Processing CLI!');
-  //   process.chdir(os.homedir());
-  //   console.log(`You are currently in ${process.cwd()}`);
+
   console.log(`You are currently in ${state.currentDirectory}`);
   repl();
 };

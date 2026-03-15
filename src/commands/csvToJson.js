@@ -23,7 +23,7 @@ const transformCsvToJson = async (csvFile, jsonFile) => {
         }
         result.push(obj);
       }
-      console.log('result', result);
+
       cb(null, JSON.stringify(result));
     },
   });

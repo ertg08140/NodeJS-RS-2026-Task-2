@@ -9,6 +9,9 @@ import { convertCsvToJson } from './commands/csvToJson.js';
 import { convertJsonToCsv } from './commands/jsonToCsv.js';
 import { count } from './commands/count.js';
 import { hash } from './commands/hash.js';
+import { compareHash } from './commands/hashCompare.js';
+import { encrypt } from './commands/encrypt.js';
+import { decrypt } from './commands/decrypt.js';
 
 export const repl = () => {
   const rl = readline.createInterface({ input: stdin, output: stdout });
@@ -53,12 +56,24 @@ export const repl = () => {
           await hash(args);
           rl.prompt();
           break;
+        case 'hash-compare':
+          await compareHash(args);
+          rl.prompt();
+          break;
+        case 'encrypt':
+          await encrypt(args);
+          rl.prompt();
+          break;
+        case 'decrypt':
+          await decrypt(args);
+          rl.prompt();
+          break;
         default:
           console.log('Invalid input');
           rl.prompt();
       }
-    } catch (error) {
-      console.log('Operation failed:', error.message);
+    } catch {
+      console.log('Operation failed');
       rl.prompt();
     }
   });

@@ -3,11 +3,8 @@ import { resolvePath } from '../utils/pathResolver.js';
 import fs from 'fs';
 
 const transformJsonToCsv = async (jsonFilePath, csvFilePath) => {
-  console.log('jsonFile', jsonFilePath);
   const jsonFile = await fs.promises.readFile(jsonFilePath, 'utf-8');
   const data = JSON.parse(jsonFile);
-
-  console.log('data', data);
 
   const headers = Object.keys(data[0]);
   const rows = data.map((obj) =>

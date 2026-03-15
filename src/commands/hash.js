@@ -1,9 +1,10 @@
 import fs from 'fs';
-import path from 'path';
 import { createHash } from 'crypto';
 import { pipeline } from 'stream/promises';
 import { parseArgs } from '../utils/argParser.js';
 import { resolvePath } from '../utils/pathResolver.js';
+
+const SUPPORTED_ALGORITHMS = ['sha256', 'md5', 'sha512'];
 
 const calculateHash = async (filePath, algorithm) => {
   const hash = createHash(algorithm);
@@ -16,6 +17,10 @@ const calculateHash = async (filePath, algorithm) => {
 
 export const hash = async (args) => {
   const { input, algorithm = 'sha256', shouldSaveToFile } = parseArgs(args);
+
+  if (!SUPPORTED_ALGORITHMS.includes(algorithm)) {
+    throw new Error({ message: 'Algorithm is not supported' });
+  }
 
   const inputFile = resolvePath(input);
 

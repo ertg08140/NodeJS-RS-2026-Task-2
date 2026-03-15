@@ -14,5 +14,7 @@ export const parseArgs = (args) => {
     output: getValue('--output'),
     algorithm: getValue('--algorithm'),
     shouldSaveToFile: getBooleanValue('--save'),
+    hashFile: getValue('--hash'),
+    password: getValue('--password'),
   };
 };

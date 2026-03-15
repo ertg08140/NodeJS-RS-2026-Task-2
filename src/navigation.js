@@ -6,8 +6,8 @@ export const handleChangeDirectory = (path, rl) => {
   try {
     state.currentDirectory = resolvePath(path);
     console.log(`Current working directory: ${state.currentDirectory}`);
-  } catch (error) {
-    console.log('Operation failed', error.message);
+  } catch {
+    console.log('Operation failed');
     rl.prompt();
   }
 };
